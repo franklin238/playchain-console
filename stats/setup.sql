@@ -5,6 +5,17 @@
 -- Nothing personal is stored: no wallet address, no name, no IP address, no cookie.
 -- "visit" is a random id that lives only while one browser tab is open.
 
+-- Safety check: stop if this project already has a different "events" table (for example from
+-- an older project), so this script never changes the rules on someone else's data.
+do $$
+begin
+  if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'events')
+     and not exists (select 1 from information_schema.columns
+                     where table_schema = 'public' and table_name = 'events' and column_name = 'visit') then
+    raise exception 'This project already has a different "events" table. Use a new Supabase project for PlayChain stats.';
+  end if;
+end $$;
+
 create table if not exists public.events (
   id      bigint generated always as identity primary key,
   at      timestamptz not null default now(),
