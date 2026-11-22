@@ -24,6 +24,7 @@ button:hover:not(:disabled){border-color:rgba(214,169,74,.6);background:rgba(60,
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.4;cursor:default}
 button.primary{background:var(--gold);color:#1b1408;border-color:var(--gold);font-weight:700}
+#title button:focus-visible,#mcard button:focus-visible,#mcard input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 button.primary:hover:not(:disabled){background:#e4b95a}
 button.danger{border-color:rgba(160,60,75,.6)}
 .hidden{display:none!important}
@@ -2969,12 +2970,19 @@ function showReport(r) {
 }
 
 /* ---------- modal / menus ---------- */
-let modalKind = null, modalReturn = null;
+let modalKind = null, modalReturn = null, modalOpener = null, kbNav = false; // kbNav: the last input was the keyboard
 function openModal(html, kind) {
+  if (!menuOpen) modalOpener = document.activeElement;
   $('mcard').className = 'card'; $('mcard').innerHTML = html; $('modal').classList.remove('hidden'); modalKind = kind; menuOpen = true;
-  setTimeout(() => { const b = $('mcard').querySelector('button'); if (b && padActive) b.focus(); }, 30);
+  setTimeout(() => { const b = $('mcard').querySelector('button, input'); if (b && (padActive || kbNav)) b.focus(); }, 30);
 }
-function closeModal() { $('modal').classList.add('hidden'); modalKind = null; menuOpen = false; if (modalReturn) { const f = modalReturn; modalReturn = null; f(); } }
+function closeModal() {
+  $('modal').classList.add('hidden'); modalKind = null; menuOpen = false;
+  if (modalReturn) { const f = modalReturn; modalReturn = null; f(); }
+  // Keyboard and pad players land back on the button that opened the menu.
+  const o = modalOpener; modalOpener = null;
+  if (!menuOpen && o && o.isConnected && o.offsetParent !== null && (padActive || kbNav)) o.focus();
+}
 function openPause() {
   if (state !== 'play') return;
   openModal(`<h3>Paused</h3><h2>${(KINGDOM[G.kingdom] || KINGDOMS[0]).name} &middot; Day ${G.day}</h2><div class="costrow" style="opacity:.7">${G.nightsSurvived} nights survived &middot; ${litCount(G)} of ${CONTENT.halls.length} halls lit &middot; score ${score(G)}</div><div class="menu">
@@ -3094,10 +3102,41 @@ function tapAt(sx, sy) {
   else if (!$('panel').classList.contains('hidden')) { Audio.sfx('back'); closePanel(); }
 }
 function setSpeed(s) { if (s === 0) { paused = !paused; } else { speed = s; lastSpeed = s; paused = false; } updateHUD(true); }
+// Keyboard menus: arrows (or W/S) move between buttons, Enter or Space presses, Esc goes back.
+window.addEventListener('pointerdown', () => { kbNav = false; }, true);
+function menuItems() {
+  const sel = menuOpen ? '#mcard button, #mcard input, #mcard select' : '#title button';
+  return [...document.querySelectorAll(sel)].filter(b => !b.disabled && !b.classList.contains('hidden') && b.offsetParent !== null);
+}
+function menuKeys(e) {
+  const items = menuItems();
+  if (!items.length) return false;
+  const k = e.key, a = document.activeElement, i = items.indexOf(a);
+  const typing = !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !['range', 'checkbox', 'radio', 'button'].includes(a.type)));
+  const sideways = !!a && (a.type === 'range' || a.tagName === 'SELECT'); // left/right still move a slider
+  let by = 0;
+  if (k === 'ArrowDown' || (!typing && (k === 's' || k === 'S'))) by = 1;
+  else if (k === 'ArrowUp' || (!typing && (k === 'w' || k === 'W'))) by = -1;
+  else if (!typing && !sideways && (k === 'ArrowRight' || k === 'd' || k === 'D')) by = 1;
+  else if (!typing && !sideways && (k === 'ArrowLeft' || k === 'a' || k === 'A')) by = -1;
+  if (by) {
+    e.preventDefault();
+    (i < 0 ? items[by > 0 ? 0 : items.length - 1] : items[(i + by + items.length) % items.length]).focus();
+    return true;
+  }
+  if ((k === 'Enter' || k === 'NumpadEnter') && i >= 0 && a.tagName === 'BUTTON') {
+    e.preventDefault();
+    if (!e.repeat) a.click();
+    return true;
+  }
+  return false;
+}
 window.addEventListener('keydown', e => {
   firstInput();
-  if (state === 'title') { if (e.key === 'Enter') { const b = !$('tContinue').classList.contains('hidden') ? $('tContinue') : $('tNew'); b.click(); } return; }
-  if (state !== 'play') return;
+  kbNav = true;
+  if ((state === 'title' || (state === 'play' && menuOpen)) && menuKeys(e)) return;
+  if (state === 'title' && e.key !== 'Escape') { if (e.key === 'Enter' && !menuOpen) { const b = !$('tContinue').classList.contains('hidden') ? $('tContinue') : $('tNew'); b.click(); } return; }
+  if (state !== 'play' && state !== 'title') return;
   if (e.key === 'Escape') { e.preventDefault(); if (menuOpen) { if (modalKind !== 'report') { Audio.sfx('back'); closeModal(); } } else if (VIS.armed) { VIS.armed = null; cv.classList.remove('target'); } else if (!$('panel').classList.contains('hidden')) closePanel(); else if (state === 'title') { if (inFrame) { save(); post({ type: 'playchain:exit' }); } } else openPause(); return; }
   if (menuOpen) { if (e.key === 'Enter' && modalKind === 'report') $('mContinue').click(); return; }
   if (e.key === ' ') { e.preventDefault(); if (paused) setSpeed(lastSpeed); else if (speed === 3) setSpeed(0); else setSpeed(speed + 1); Audio.sfx('click'); }
