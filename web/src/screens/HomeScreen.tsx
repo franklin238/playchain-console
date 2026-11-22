@@ -16,7 +16,7 @@ import { localize } from "../games/meta";
 import { useAutoFocus } from "../input/hooks";
 import { useSheets } from "../stores/sheets";
 import { useWallpaper } from "../stores/wallpaper";
-import { formatWif, formatWifShort } from "../web3/tokens";
+import { SYM, TICKER, formatWif, formatWifShort } from "../web3/tokens";
 import { readJson, writeJson } from "../lib/storage";
 import { ACHIEVEMENTS, useProgress } from "../stores/progress";
 
@@ -77,8 +77,8 @@ function SpotlightHero({ game, epoch, votes, takeover }: { game: GameEntry; epoc
           {game.id != null && (
             <>
               {" · "}
-              {epoch != null ? `${formatWif(votes, decimals)} WIF ${today ? "today" : "that day"} · ` : ""}
-              {formatWif(game.totalVotes, decimals)} WIF all time
+              {epoch != null ? `${formatWif(votes, decimals)} ${SYM} ${today ? "today" : "that day"} · ` : ""}
+              {formatWif(game.totalVotes, decimals)} {SYM} all time
             </>
           )}
         </p>
@@ -116,7 +116,7 @@ function LiveRace() {
       </div>
       <p className="mb-4 text-sm text-muted">
         The game with the most votes today holds the Spotlight.
-        {hasVoting(mode) && epochTotal > 0n ? ` ${formatWifShort(epochTotal, decimals)} WIF voted today.` : ""}
+        {hasVoting(mode) && epochTotal > 0n ? ` ${formatWifShort(epochTotal, decimals)} ${SYM} voted today.` : ""}
       </p>
       {race.length === 0 ? (
         <div className="rounded-xl border border-dashed border-line-strong p-5 text-center text-muted">
@@ -134,13 +134,13 @@ function LiveRace() {
                   type="button"
                   onClick={() => openVote(g.key)}
                   className="group relative flex w-full items-center gap-3 overflow-hidden rounded-xl border border-line bg-bg-2 px-3 py-2.5 text-left hover:border-accent"
-                  aria-label={`${g.meta.name}, rank ${i + 1}, ${formatWif(r.votes, decimals)} WIF. Vote`}
+                  aria-label={`${g.meta.name}, rank ${i + 1}, ${formatWif(r.votes, decimals)} ${SYM}. Vote`}
                 >
                   <div className="bar-fill absolute inset-y-0 left-0 bg-accent/12" style={{ width: `${pct}%` }} />
                   <span className={`relative w-6 text-center font-display font-extrabold ${i === 0 ? "text-accent-text" : "text-muted"}`}>{i + 1}</span>
                   <img src={localize(g.meta.cover)} alt="" className="relative aspect-video w-16 rounded-md object-cover" />
                   <span className="relative min-w-0 flex-1 truncate font-bold">{g.meta.name}</span>
-                  <span className="relative shrink-0 font-bold tabular-nums">{formatWifShort(r.votes, decimals)} WIF</span>
+                  <span className="relative shrink-0 font-bold tabular-nums">{formatWifShort(r.votes, decimals)} {SYM}</span>
                 </button>
               </li>
             );
@@ -166,7 +166,7 @@ function HowItWorks() {
         <div className="bg-teal" style={{ width: `${tre}%` }} />
       </div>
       <ul className="grid gap-2 text-sm">
-        <li className="flex gap-2"><span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent-2" /><span><b>{burn}% burns</b> $WIF forever</span></li>
+        <li className="flex gap-2"><span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent-2" /><span><b>{burn}% burns</b> {TICKER} forever</span></li>
         <li className="flex gap-2"><span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-accent" /><span><b>{dev}% pays the developer</b> of the game you vote for</span></li>
         <li className="flex gap-2"><span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-teal" /><span><b>{tre}% funds</b> the PlayChain treasury</span></li>
       </ul>
@@ -220,7 +220,7 @@ export default function HomeScreen() {
   }, [takeover]);
 
   useEffect(() => {
-    document.title = "PlayChain · play games, vote with $WIF";
+    document.title = `PlayChain · play games, vote with ${TICKER}`;
   }, []);
   const setArt = useWallpaper((s) => s.setArt);
   const heroCover = hero?.meta ? localize(hero.meta.cover) : null;
@@ -236,7 +236,7 @@ export default function HomeScreen() {
       {mode === "demo" && (
         <div className="mb-5 flex flex-col items-start gap-2 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-[13px] sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
           <span className="min-w-0 flex-1">
-            <b>Demo mode.</b> The arcade contract isn't deployed yet, so everything here runs in your browser with test $WIF: connect the
+            <b>Demo mode.</b> The arcade contract isn't deployed yet, so everything here runs in your browser with test {TICKER}: connect the
             demo wallet, vote, and watch the burn, the developer payout and the Live Race update. Nothing touches a real wallet.
           </span>
           <button
@@ -250,13 +250,13 @@ export default function HomeScreen() {
       )}
       {mode === "live" && consoleConfig.testnet && (
         <div className="mb-5 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-[13px] sm:text-sm">
-          <b>Live on {consoleConfig.networkName}.</b> Votes are real onchain transactions using test $WIF (tWIF), which has no value. Connect a
+          <b>Live on {consoleConfig.networkName}.</b> Votes are real onchain transactions using test {TICKER} (tWIF), which has no value. Connect a
           wallet, then claim free test ETH and 5,000 tWIF from the wallet menu to vote.
         </div>
       )}
       {error && mode === "live" && (
         <div className="mb-5 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm">
-          Couldn't refresh from Robinhood Chain ({error}). Showing the last data. Retrying every 15 seconds.
+          Couldn't refresh from {consoleConfig.networkName} ({error}). Showing the last data. Retrying every 15 seconds.
         </div>
       )}
 

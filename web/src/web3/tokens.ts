@@ -5,6 +5,10 @@ import { consoleConfig } from "../config/console.config";
 import { erc20Abi } from "../config/contracts";
 import { publicClient } from "./client";
 
+/** The vote token's symbol ("WIF") and ticker ("$WIF") for labels. They follow the active network. */
+export const SYM: string = consoleConfig.tokenSymbol;
+export const TICKER: string = "$" + SYM;
+
 let decimalsPromise: Promise<number> | null = null;
 let decimalsKnown: number | null = null;
 

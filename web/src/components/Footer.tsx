@@ -1,5 +1,6 @@
 import { consoleConfig, DISCLAIMER } from "../config/console.config";
 import { addressUrl } from "../web3/client";
+import { TICKER } from "../web3/tokens";
 
 export function Footer() {
   return (
@@ -14,12 +15,12 @@ export function Footer() {
           <span>Contract: not deployed yet (preview)</span>
         )}
         <a className="underline-offset-4 hover:text-accent-text hover:underline" href={addressUrl(consoleConfig.wifAddress)} target="_blank" rel="noreferrer">
-          $WIF token
+          {TICKER} token
         </a>
         <a className="underline-offset-4 hover:text-accent-text hover:underline" href={consoleConfig.links.repo} target="_blank" rel="noreferrer">
           Source code
         </a>
-        <span>Built on Robinhood Chain</span>
+        <span>Built on {consoleConfig.networkName.replace(/ Testnet| Sepolia/, "")}</span>
       </p>
     </footer>
   );

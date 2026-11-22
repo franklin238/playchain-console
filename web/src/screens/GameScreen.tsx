@@ -11,7 +11,7 @@ import { localize } from "../games/meta";
 import { useProgress } from "../stores/progress";
 import { useSheets } from "../stores/sheets";
 import { addressUrl } from "../web3/client";
-import { formatWif } from "../web3/tokens";
+import { SYM, TICKER, formatWif } from "../web3/tokens";
 import { tipsEnabled } from "../web3/tips";
 
 /** Your five best play sessions in this game, kept in this browser. */
@@ -87,7 +87,7 @@ export default function GameScreen() {
               Play
             </Button>
             <Button icon="trophy" size="lg" onClick={() => openVote(game.key)}>
-              Vote with $WIF
+              Vote with {TICKER}
             </Button>
           </div>
           <dl className="grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface p-4 text-sm">
@@ -117,11 +117,11 @@ export default function GameScreen() {
             </div>
             <div>
               <dt className="text-muted">Voted today</dt>
-              <dd className="font-bold tabular-nums">{formatWif(game.epochVotes, decimals)} WIF</dd>
+              <dd className="font-bold tabular-nums">{formatWif(game.epochVotes, decimals)} {SYM}</dd>
             </div>
             <div>
               <dt className="text-muted">Voted all time</dt>
-              <dd className="font-bold tabular-nums">{formatWif(game.totalVotes, decimals)} WIF</dd>
+              <dd className="font-bold tabular-nums">{formatWif(game.totalVotes, decimals)} {SYM}</dd>
             </div>
             <div className="col-span-2">
               <dt className="text-muted">Controls</dt>

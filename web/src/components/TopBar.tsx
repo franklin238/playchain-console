@@ -6,7 +6,7 @@ import { ACHIEVEMENTS, useProgress } from "../stores/progress";
 import { useSheets } from "../stores/sheets";
 import { useUi } from "../stores/ui";
 import { consoleConfig } from "../config/console.config";
-import { formatWifShort } from "../web3/tokens";
+import { SYM, formatWifShort } from "../web3/tokens";
 import { switchToRobinhood, useWallet, useWrongNetwork } from "../web3/wallet";
 import { toggleFullscreen, useIsFullscreen } from "./FullscreenControl";
 import { Icon } from "./Icon";
@@ -50,7 +50,7 @@ function WalletButton() {
           onClick={() => void switchToRobinhood()}
           className="whitespace-nowrap rounded-lg bg-warn px-4 py-2.5 font-bold text-on-accent"
         >
-          Switch to {consoleConfig.testnet ? "testnet" : "Robinhood Chain"}
+          Switch to {consoleConfig.testnet ? "testnet" : consoleConfig.networkName}
         </button>
       );
     }
@@ -62,7 +62,7 @@ function WalletButton() {
         className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-line-strong px-2.5 py-2 font-semibold min-[400px]:gap-2.5 min-[400px]:px-3 sm:px-4"
       >
         {balance != null && (
-          <span className="hidden tabular-nums text-accent-text xl:inline">{formatWifShort(balance, decimals)} WIF</span>
+          <span className="hidden tabular-nums text-accent-text xl:inline">{formatWifShort(balance, decimals)} {SYM}</span>
         )}
         <Icon name="wallet" className="size-[1.15em]" />
         <span className="hidden tabular-nums min-[400px]:inline">{shortAddress(address)}</span>

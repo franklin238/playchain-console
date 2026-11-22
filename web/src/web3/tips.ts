@@ -65,7 +65,7 @@ export async function sendTip(id: bigint, amount: bigint, onStep: (s: "approving
   if (conn.status !== "connected") throw new Error("Connect a wallet first.");
   if (conn.chainId !== CHAIN.id) throw new Error(`Switch your wallet to ${CHAIN.name}.`);
   const owner = conn.address;
-  if ((await usdgBalance(owner)) < amount) throw new Error("Not enough USDG in this wallet.");
+  if ((await usdgBalance(owner)) < amount) throw new Error(`Not enough ${consoleConfig.tipSymbol} in this wallet.`);
   const c = publicClient();
   const allowed = await c.readContract({ address: usdg(), abi: erc20Abi, functionName: "allowance", args: [owner, tips()] });
   if (allowed < amount) {

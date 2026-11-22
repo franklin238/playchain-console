@@ -9,7 +9,7 @@ import { useAutoFocus, useBackHandler, useRestoreFocus } from "../input/hooks";
 import { useSheets } from "../stores/sheets";
 import { useUi } from "../stores/ui";
 import { publicClient, txUrl } from "../web3/client";
-import { formatWif, parseWif } from "../web3/tokens";
+import { SYM, TICKER, formatWif, parseWif } from "../web3/tokens";
 import { approveExact, sendVote } from "../web3/tx";
 import { friendlyError, switchToRobinhood, useWallet, useWrongNetwork } from "../web3/wallet";
 import { Button } from "./controls";
@@ -110,7 +110,7 @@ export function VoteSheet() {
       const split = preview ?? splitLocal(amount, params?.devBps ?? 4000, params?.treasuryBps ?? 2500, selfVote);
       setLastVote({ amount, burned: split.burned, toDev: split.toDev });
       setPhase("done");
-      toast({ title: `Voted ${formatWif(amount, decimals)} WIF for ${m.name}`, tone: "success" });
+      toast({ title: `Voted ${formatWif(amount, decimals)} ${SYM} for ${m.name}`, tone: "success" });
       useProgress.getState().recordVote(Number(amount / 10n ** BigInt(Math.max(0, decimals - 2))) / 100);
       window.setTimeout(() => playSfx("burn"), 450);
       void refreshArcade();
@@ -165,7 +165,7 @@ export function VoteSheet() {
         </div>
         <div className="-mt-6 flex flex-col gap-4 p-6 pt-0">
           <div className="relative">
-            <div className="text-sm font-bold uppercase tracking-[0.14em] text-muted">Vote with $WIF</div>
+            <div className="text-sm font-bold uppercase tracking-[0.14em] text-muted">Vote with {TICKER}</div>
             <h2 className="font-display text-3xl font-extrabold">{m.name}</h2>
             {rank > 0 && <div className="text-sm text-accent-text">#{rank} in today's race</div>}
           </div>
@@ -192,8 +192,8 @@ export function VoteSheet() {
                   game: m.name,
                   cover: localize(m.cover),
                   amount: formatWif(lastVote.amount, decimals),
-                  burned: `${formatWif(lastVote.burned, decimals)} WIF`,
-                  toDev: `${formatWif(lastVote.toDev, decimals)} WIF`,
+                  burned: `${formatWif(lastVote.burned, decimals)} ${SYM}`,
+                  toDev: `${formatWif(lastVote.toDev, decimals)} ${SYM}`,
                   burnPct: params.burnBps / 100,
                   devPct: params.devBps / 100,
                   link: `${consoleConfig.siteOrigin}/game/${game.key}`,
@@ -243,7 +243,7 @@ export function VoteSheet() {
               <label className="flex flex-col gap-2">
                 <span className="flex justify-between text-sm text-muted">
                   <span>Amount</span>
-                  <span>Balance: {balance == null ? "…" : `${formatWif(balance, decimals)} WIF`}</span>
+                  <span>Balance: {balance == null ? "…" : `${formatWif(balance, decimals)} ${SYM}`}</span>
                 </span>
                 <div className="flex items-center rounded-xl border border-line-strong bg-surface focus-within:border-accent">
                   <input
@@ -261,10 +261,10 @@ export function VoteSheet() {
                     }}
                     disabled={busy}
                     data-nav-default=""
-                    aria-label="Amount of WIF"
+                    aria-label={`Amount of ${SYM}`}
                     className="w-full bg-transparent px-4 py-3 font-display text-2xl font-extrabold tabular-nums outline-none"
                   />
-                  <span className="pr-4 font-bold text-muted">WIF</span>
+                  <span className="pr-4 font-bold text-muted">{SYM}</span>
                 </div>
               </label>
               <div className="flex gap-2">
@@ -294,8 +294,8 @@ export function VoteSheet() {
                   <SplitBar parts={[preview.burned, preview.toDev, preview.toTreasury]} />
                 </div>
               )}
-              {belowMin && params && <p className="text-warn">The minimum vote is {formatWif(params.minVote, decimals)} WIF.</p>}
-              {tooMuch && <p className="text-warn">Not enough $WIF in this wallet.</p>}
+              {belowMin && params && <p className="text-warn">The minimum vote is {formatWif(params.minVote, decimals)} {SYM}.</p>}
+              {tooMuch && <p className="text-warn">Not enough {TICKER} in this wallet.</p>}
 
               <ol className="grid gap-2">
                 <StepRow n={1} label="Approve this exact amount" state={phase === "approving" ? "active" : phase === "voting" ? "done" : "todo"} tx={approveTx} />
@@ -325,7 +325,7 @@ function SplitRow({ color, label, value, decimals }: { color: string; label: str
         <span className={`size-2.5 rounded-full ${color}`} />
         {label}
       </span>
-      <span className="font-bold tabular-nums">{formatWif(value, decimals, 4)} WIF</span>
+      <span className="font-bold tabular-nums">{formatWif(value, decimals, 4)} {SYM}</span>
     </div>
   );
 }

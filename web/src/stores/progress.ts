@@ -7,6 +7,7 @@ import { LOCAL_SLUGS } from "../games/meta";
 import { safeLocalStorage } from "../lib/storage";
 import { useSettings } from "./settings";
 import { useUi } from "./ui";
+import { TICKER } from "../web3/tokens";
 import type { IconName } from "../components/Icon";
 
 /** One play session's best score in a game. */
@@ -73,8 +74,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "on-the-board", title: "On the board", desc: "Set your first high score.", icon: "trophy", done: (p) => Object.values(p.runs).some((r) => r.length > 0) },
   { id: "beat-yourself", title: "Beat yourself", desc: "Beat your own best score in any game.", icon: "trophy", done: (p) => p.newBest },
   { id: "night-owl", title: "Night owl", desc: "Play between midnight and 5 am.", icon: "clock", done: (p) => p.nightOwl },
-  { id: "first-ballot", title: "First ballot", desc: "Cast your first $WIF vote.", icon: "check", done: (p) => p.voteCount > 0 },
-  { id: "whale-watch", title: "Whale watch", desc: "Vote 1,000 $WIF in total.", icon: "wallet", progress: (p) => [Math.min(Math.floor(p.voteTotal), 1000), 1000], done: (p) => p.voteTotal >= 1000 },
+  { id: "first-ballot", title: "First ballot", desc: `Cast your first ${TICKER} vote.`, icon: "check", done: (p) => p.voteCount > 0 },
+  { id: "whale-watch", title: "Whale watch", desc: `Vote 1,000 ${TICKER} in total.`, icon: "wallet", progress: (p) => [Math.min(Math.floor(p.voteTotal), 1000), 1000], done: (p) => p.voteTotal >= 1000 },
   { id: "kingmaker", title: "Kingmaker", desc: "Vote a game into first place for the day.", icon: "trophy", done: (p) => p.kingmaker },
   { id: "streak", title: "Three in a row", desc: "Vote on three days in a row.", icon: "clock", progress: (p) => [Math.min(longestStreak(p.voteDays), 3), 3], done: (p) => longestStreak(p.voteDays) >= 3 },
   { id: "make-it-yours", title: "Make it yours", desc: "Change the theme, background or menu music.", icon: "settings", done: (p) => p.styled },

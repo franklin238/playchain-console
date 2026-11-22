@@ -3,10 +3,10 @@
 
 import { createConfig, injected, type Config } from "@wagmi/core";
 import { createPublicClient, fallback, http, type Chain, type PublicClient, type Transport } from "viem";
-import { robinhood, robinhoodTestnet } from "viem/chains";
 import { consoleConfig } from "../config/console.config";
+import { ACTIVE_NETWORK } from "../config/networks";
 
-export const CHAIN: Chain = consoleConfig.testnet ? robinhoodTestnet : robinhood;
+export const CHAIN: Chain = ACTIVE_NETWORK.chain;
 
 function transport(): Transport {
   const urls = [consoleConfig.rpcUrl, ...CHAIN.rpcUrls.default.http].filter(Boolean);

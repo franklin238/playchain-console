@@ -1,6 +1,6 @@
 import type { GameEntry } from "../arcade/store";
 import { localize } from "../games/meta";
-import { formatWifShort } from "../web3/tokens";
+import { SYM, formatWifShort } from "../web3/tokens";
 
 /** Shelf tile: 16:9 cover, title, genre and lifetime votes. */
 export function GameTile({
@@ -56,7 +56,7 @@ export function GameTile({
         <div className="truncate text-[0.95rem] font-bold leading-snug sm:text-base">{m.name}</div>
         <div className="mt-0.5 flex flex-col text-xs text-muted sm:flex-row sm:justify-between sm:gap-2 sm:text-sm">
           <span className="truncate">{m.genre}</span>
-          {game.id != null && <span className="shrink-0 tabular-nums">{formatWifShort(game.totalVotes, decimals)} WIF voted</span>}
+          {game.id != null && <span className="shrink-0 tabular-nums">{formatWifShort(game.totalVotes, decimals)} {SYM} voted</span>}
         </div>
       </div>
     </button>

@@ -3,6 +3,7 @@ import { useEntry } from "../arcade/store";
 import { useAutoFocus, useBackHandler, useRestoreFocus } from "../input/hooks";
 import { useSheets } from "../stores/sheets";
 import { Button } from "./controls";
+import { TICKER } from "../web3/tokens";
 
 /** Shown when a player leaves a game: "Did you enjoy it? Vote with $WIF". */
 export function AfterPlayPrompt() {
@@ -22,7 +23,7 @@ export function AfterPlayPrompt() {
       <div ref={ref} data-nav-scope="modal" className="fade-in flex w-full max-w-xl flex-wrap items-center gap-4 rounded-2xl border border-accent/40 bg-bg-2 p-4 shadow-2xl sm:p-5">
         <div className="min-w-0 flex-1">
           <div className="font-display text-lg font-extrabold">Did you enjoy {game!.meta!.name}?</div>
-          <div className="text-sm text-muted">Vote with $WIF. 40% goes to its developer, 35% burns.</div>
+          <div className="text-sm text-muted">Vote with {TICKER}. 40% goes to its developer, 35% burns.</div>
         </div>
         <div className="flex gap-2">
           <Button variant="primary" data-nav-default="" onClick={() => openVote(key!)}>

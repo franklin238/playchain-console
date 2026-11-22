@@ -10,7 +10,7 @@ import { fetchMeta, isAllowedPlayUrl, localize, playOrigins, type MetaCheck } fr
 import { useSheets } from "../stores/sheets";
 import { useUi } from "../stores/ui";
 import { txUrl } from "../web3/client";
-import { formatWif } from "../web3/tokens";
+import { SYM, TICKER, formatWif } from "../web3/tokens";
 import { approveExact, sendListGame, sendUpdateGame } from "../web3/tx";
 import { friendlyError, switchToRobinhood, useWallet, useWrongNetwork } from "../web3/wallet";
 import { useProgress } from "../stores/progress";
@@ -230,7 +230,7 @@ function ListForm() {
         ) : (
           <>
             {params && balance != null && balance < params.listingFee && (
-              <p className="text-warn">You need {formatWif(params.listingFee, decimals)} WIF to list. This wallet has {formatWif(balance, decimals)}.</p>
+              <p className="text-warn">You need {formatWif(params.listingFee, decimals)} {SYM} to list. This wallet has {formatWif(balance, decimals)}.</p>
             )}
             <Button
               variant="primary"
@@ -239,7 +239,7 @@ function ListForm() {
               disabled={busy || !check?.ok || !playOk || !params || (balance != null && balance < params.listingFee)}
               onClick={() => void submit()}
             >
-              {phase === "approving" ? "Approving…" : phase === "listing" ? "Listing…" : `Approve and list (burns ${params ? formatWif(params.listingFee, decimals) : "…"} WIF)`}
+              {phase === "approving" ? "Approving…" : phase === "listing" ? "Listing…" : `Approve and list (burns ${params ? formatWif(params.listingFee, decimals) : "…"} ${SYM})`}
             </Button>
           </>
         )}
@@ -317,7 +317,7 @@ function MyGames() {
                 {!g.active && <span className="ml-2 text-sm text-warn">hidden by moderator</span>}
               </div>
               <div className="text-sm text-muted">
-                {formatWif(g.totalVotes, decimals)} WIF voted all time · you received 40% of votes from other wallets
+                {formatWif(g.totalVotes, decimals)} {SYM} voted all time · you received 40% of votes from other wallets
               </div>
             </div>
             <Button
@@ -359,17 +359,17 @@ function MyGames() {
 
 export default function DevelopersScreen() {
   const { params, decimals } = useArcade();
-  const fee = params ? `${formatWif(params.listingFee, decimals)} WIF` : "100 WIF";
+  const fee = params ? `${formatWif(params.listingFee, decimals)} WIF` : `100 ${SYM}`;
   const dev = params ? params.devBps / 100 : 40;
   return (
-    <Screen title="List your game" subtitle={`Put your browser game on the PlayChain shelf and earn ${dev}% of every $WIF vote it gets.`}>
+    <Screen title="List your game" subtitle={`Put your browser game on the PlayChain shelf and earn ${dev}% of every ${TICKER} vote it gets.`}>
       <div className="grid max-w-5xl gap-2">
         <Section title="How it works">
           <ol className="grid gap-3 sm:grid-cols-3">
             {[
               ["Host your game", "Any HTML5 build that runs in a browser: canvas, Phaser, Godot or Unity WebGL. Add a meta.json next to it."],
               ["List it onchain", `One transaction burns the ${fee} listing fee and gives your game an id on ${consoleConfig.networkName}.`],
-              ["Get paid per vote", `Players vote with $WIF. ${dev}% of each vote goes straight to your wallet in the same transaction.`],
+              ["Get paid per vote", `Players vote with ${TICKER}. ${dev}% of each vote goes straight to your wallet in the same transaction.`],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-xl border border-line bg-surface p-4">
                 <div className="mb-1 font-display text-2xl font-extrabold text-accent-text">{i + 1}</div>

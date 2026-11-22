@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { refreshActivity, useActivity } from "../arcade/activity";
 import { hasVoting, useArcade } from "../arcade/store";
 import { prefersReducedMotion } from "../stores/settings";
+import { SYM, TICKER } from "../web3/tokens";
 
 /** "Total $WIF burned" with a count-up whenever the total grows. */
 export function BurnCounter({ className = "" }: { className?: string }) {
@@ -38,9 +39,9 @@ export function BurnCounter({ className = "" }: { className?: string }) {
   if (!hasVoting(mode)) return null;
   return (
     <div className={`rounded-xl border border-accent-2/40 bg-accent-2/10 px-4 py-3 ${className}`} aria-live="polite">
-      <div className="text-sm font-bold uppercase tracking-wide text-accent-2">Total $WIF burned{mode === "demo" ? " (demo)" : ""}</div>
+      <div className="text-sm font-bold uppercase tracking-wide text-accent-2">Total {TICKER} burned{mode === "demo" ? " (demo)" : ""}</div>
       <div className="font-display text-3xl font-extrabold tabular-nums">
-        {Math.round(shown).toLocaleString("en-US")} <span className="text-lg text-muted">WIF</span>
+        {Math.round(shown).toLocaleString("en-US")} <span className="text-lg text-muted">{SYM}</span>
       </div>
     </div>
   );

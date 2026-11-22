@@ -3,7 +3,7 @@ import { consoleConfig } from "../config/console.config";
 import { useInputLayer } from "../input/hooks";
 import { prefersReducedMotion } from "../stores/settings";
 
-const STEPS = ["Starting console", "Reaching Robinhood Chain", "Reading the arcade", "Ready"];
+const STEPS = ["Starting console", `Reaching ${consoleConfig.networkName.replace(/ Testnet| Sepolia/, "")}`, "Reading the arcade", "Ready"];
 
 /** Logo animation and short loading sequence. Under 4 seconds, skippable. */
 export function BootScreen({ onDone }: { onDone: () => void }) {

@@ -257,7 +257,7 @@ export function refreshArcade(): Promise<void> {
       await refreshBalance();
     } catch (err) {
       useArcade.setState({
-        error: err instanceof Error ? err.message.split("\n")[0] : "Could not reach Robinhood Chain.",
+        error: err instanceof Error ? err.message.split("\n")[0] : `Could not reach ${consoleConfig.networkName}.`,
         mode: useArcade.getState().mode === "loading" ? "preview" : useArcade.getState().mode,
       });
       if (useArcade.getState().games.length === 0) await refreshPreview().catch(() => {});

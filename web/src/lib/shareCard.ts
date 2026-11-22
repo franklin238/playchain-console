@@ -1,3 +1,4 @@
+import { TICKER } from "../web3/tokens";
 // "I voted" share card: a 1200x630 image drawn in the browser (the size X shows best), and a
 // ready-written X post. Nothing is uploaded anywhere; the player saves or shares it themselves.
 
@@ -76,8 +77,8 @@ export async function drawVoteCard(card: VoteCard): Promise<Blob | null> {
   ctx.fillText("I JUST VOTED", left, 132);
 
   ctx.fillStyle = "#f3f3f3";
-  fit(ctx, `${card.amount} $WIF`, 800, 96, max);
-  ctx.fillText(`${card.amount} $WIF`, left, 236);
+  fit(ctx, `${card.amount} ${TICKER}`, 800, 96, max);
+  ctx.fillText(`${card.amount} ${TICKER}`, left, 236);
 
   ctx.fillStyle = "rgba(243,243,243,0.85)";
   ctx.font = `600 34px ${FONT}`;
@@ -145,7 +146,7 @@ export async function saveVoteCard(card: VoteCard, fileName: string): Promise<"s
 }
 
 export function shareText(card: VoteCard): string {
-  return `I just voted ${card.amount} $WIF for ${card.game} on PlayChain 🎮 ${card.burnPct}% burned, ${card.devPct}% straight to the developer. Play free:`;
+  return `I just voted ${card.amount} ${TICKER} for ${card.game} on PlayChain 🎮 ${card.burnPct}% burned, ${card.devPct}% straight to the developer. Play free:`;
 }
 
 /** A ready-written X post with the game's link. */

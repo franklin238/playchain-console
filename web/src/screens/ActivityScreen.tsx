@@ -6,7 +6,7 @@ import { Footer } from "../components/Footer";
 import { Screen } from "../components/Screen";
 import { shortAddress } from "../components/TopBar";
 import { txUrl } from "../web3/client";
-import { formatWif } from "../web3/tokens";
+import { SYM, TICKER, formatWif } from "../web3/tokens";
 
 function Stat({ label, value, tone = "" }: { label: string; value: string; tone?: string }) {
   return (
@@ -53,7 +53,7 @@ function Leaderboards() {
   const me = useWallet((s) => s.address)?.toLowerCase();
   const gameName = (id: number) => games.find((g) => g.id === id)?.meta?.name ?? `Game #${id}`;
 
-  const today = race.slice(0, 5).map((r) => ({ k: String(r.id), label: <b>{gameName(r.id)}</b>, value: `${formatWif(r.votes, decimals, 0)} WIF` }));
+  const today = race.slice(0, 5).map((r) => ({ k: String(r.id), label: <b>{gameName(r.id)}</b>, value: `${formatWif(r.votes, decimals, 0)} ${SYM}` }));
 
   const earned = new Map<string, bigint>();
   for (const r of rows) if (r.kind === "vote") {
@@ -63,7 +63,7 @@ function Leaderboards() {
   const devs = [...earned.entries()].sort((a, b) => (b[1] > a[1] ? 1 : b[1] < a[1] ? -1 : 0)).slice(0, 5).map(([addr, v]) => {
     const g = games.find((x) => x.developer?.toLowerCase() === addr);
     const titles = games.filter((x) => x.developer?.toLowerCase() === addr && x.meta).map((x) => x.meta!.name).join(", ");
-    return { k: addr, label: <><b>{g?.meta?.developer.name ?? shortAddress(addr)}</b> <span className="text-muted">{titles}</span></>, value: `${formatWif(v, decimals, 0)} WIF` };
+    return { k: addr, label: <><b>{g?.meta?.developer.name ?? shortAddress(addr)}</b> <span className="text-muted">{titles}</span></>, value: `${formatWif(v, decimals, 0)} ${SYM}` };
   });
 
   // Streak: consecutive days with at least one vote, ending today (or yesterday, if today's vote hasn't happened yet).
@@ -80,7 +80,7 @@ function Leaderboards() {
   };
   const streaks = [...days.entries()].map(([w, set]) => ({ w, n: streakOf(set), t: total.get(w) ?? 0n }))
     .filter((x) => x.n > 0).sort((a, b) => b.n - a.n || (b.t > a.t ? 1 : -1)).slice(0, 5)
-    .map((x) => ({ k: x.w, label: <><b className="tabular-nums">{shortAddress(x.w)}</b>{x.w === me ? <span className="ml-1.5 rounded bg-accent px-1.5 text-xs font-bold text-on-accent">YOU</span> : null} <span className="text-muted">{formatWif(x.t, decimals, 0)} WIF voted</span></>, value: `${x.n} day${x.n === 1 ? "" : "s"}` }));
+    .map((x) => ({ k: x.w, label: <><b className="tabular-nums">{shortAddress(x.w)}</b>{x.w === me ? <span className="ml-1.5 rounded bg-accent px-1.5 text-xs font-bold text-on-accent">YOU</span> : null} <span className="text-muted">{formatWif(x.t, decimals, 0)} {SYM} voted</span></>, value: `${x.n} day${x.n === 1 ? "" : "s"}` }));
 
   return (
     <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -106,10 +106,10 @@ export default function ActivityScreen() {
   return (
     <Screen
       title="Activity"
-      subtitle={mode === "demo" ? "Every vote and listing in the demo arcade. It runs in this browser with test $WIF until the contract is deployed." : "Every vote and listing on PlayChainArcade, straight from Robinhood Chain."}
+      subtitle={mode === "demo" ? `Every vote and listing in the demo arcade. It runs in this browser with test ${TICKER} until the contract is deployed.` : "Every vote and listing on PlayChainArcade, straight from Robinhood Chain."}
     >
       <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="$WIF burned" value={formatWif(totals.burned, decimals, 0)} tone="text-accent-2" />
+        <Stat label={`${TICKER} burned`} value={formatWif(totals.burned, decimals, 0)} tone="text-accent-2" />
         <Stat label="Paid to developers" value={formatWif(totals.toDevs, decimals, 0)} tone="text-accent-text" />
         <Stat label="Votes" value={`${totals.votes} from ${totals.voters} wallets`} />
         <Stat label="Games listed" value={String(totals.listings)} />
@@ -132,7 +132,7 @@ export default function ActivityScreen() {
                 <>
                   <span className="rounded bg-accent/15 px-2 py-0.5 text-sm font-bold text-accent-text">Vote</span>
                   <span className="min-w-0 flex-1">
-                    <b className="tabular-nums">{shortAddress(r.who)}</b> voted <b className="tabular-nums">{formatWif(r.amount, decimals)} WIF</b> for{" "}
+                    <b className="tabular-nums">{shortAddress(r.who)}</b> voted <b className="tabular-nums">{formatWif(r.amount, decimals)} {SYM}</b> for{" "}
                     <b>{name(r.gameId)}</b>
                   </span>
                   <span className="text-sm text-muted tabular-nums">
@@ -146,7 +146,7 @@ export default function ActivityScreen() {
                   <span className="min-w-0 flex-1">
                     <b className="tabular-nums">{shortAddress(r.who)}</b> listed <b>{name(r.gameId)}</b>
                   </span>
-                  <span className="text-sm text-accent-2 tabular-nums">{formatWif(r.burned, decimals)} WIF burned</span>
+                  <span className="text-sm text-accent-2 tabular-nums">{formatWif(r.burned, decimals)} {SYM} burned</span>
                 </>
               )}
               <span className="text-sm text-muted">{r.time ? ago(r.time) : `block ${r.block.toString()}`}</span>

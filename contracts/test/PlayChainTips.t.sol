@@ -170,3 +170,22 @@ contract PlayChainTipsTest is Test {
         assertEq(arcade.getGame(id).totalVotes, 0);
     }
 }
+
+import {DeployTips} from "../script/DeployTips.s.sol";
+
+contract DeployTipsScriptTest is Test {
+    function test_DeploysTipsForAnExistingArcade() public {
+        MockWIF w = new MockWIF();
+        MockUSDG usdc = new MockUSDG();
+        PlayChainArcade a = new PlayChainArcade(address(w), address(this), 1, 1, 1 days);
+        vm.setEnv("ARCADE", vm.toString(address(a)));
+        vm.setEnv("STABLE", vm.toString(address(usdc)));
+        vm.setEnv("TREASURY", vm.toString(address(0xBEEF)));
+        PlayChainTips t = new DeployTips().run();
+        assertEq(address(t.arcade()), address(a));
+        assertEq(address(t.stable()), address(usdc));
+        assertEq(t.treasury(), address(0xBEEF));
+        assertEq(t.minTip(), 1_000_000);
+        assertEq(t.treasuryBps(), 1_000);
+    }
+}

@@ -1,7 +1,8 @@
+import { TICKER } from "../web3/tokens";
 /** The PlayChain flywheel as one diagram (README, About page and demo video use the same loop, spec section 4). */
 const STEPS = [
   { t: "Developers list games", d: "Listing fee burns in full", c: "var(--color-accent-2)" },
-  { t: "Players vote with $WIF", d: "35% of every vote burns", c: "var(--color-accent-2)" },
+  { t: `Players vote with ${TICKER}`, d: "35% of every vote burns", c: "var(--color-accent-2)" },
   { t: "Developers earn 40%", d: "Paid in the same vote", c: "var(--color-accent)" },
   { t: "Developers promote", d: "To win the daily Spotlight", c: "var(--color-accent)" },
   { t: "New Spotlight daily", d: "Players come back to vote", c: "var(--color-teal)" },
@@ -42,7 +43,7 @@ const arrows = points.map((p, i) => {
 });
 
 const LABEL =
-  "Flywheel: developers burn $WIF to list games, players vote with $WIF and 35% burns, developers earn 40% of each vote, developers promote to win the daily Spotlight, and a new Spotlight each day brings players back to vote.";
+  `Flywheel: developers burn ${TICKER} to list games, players vote with ${TICKER} and 35% burns, developers earn 40% of each vote, developers promote to win the daily Spotlight, and a new Spotlight each day brings players back to vote.`;
 
 export function Flywheel() {
   return (
@@ -70,7 +71,7 @@ export function Flywheel() {
           <circle cx={CX} cy={CY} r={CORE_R} fill="var(--color-surface)" stroke="var(--color-accent)" strokeWidth="2.5" />
           <text textAnchor="middle" dominantBaseline="middle" fill="var(--color-fg)">
             <tspan x={CX} y={CY - 18} fontSize="28" fontWeight="800">
-              $WIF
+              {TICKER}
             </tspan>
             <tspan x={CX} y={CY + 14} fontSize="14" fill="var(--color-muted)">
               burned on
@@ -97,7 +98,7 @@ export function Flywheel() {
       <ol className="grid gap-2 sm:hidden" aria-label={LABEL}>
         <li className="flywheel-core mx-auto mb-2 grid size-32 place-items-center rounded-full border-2 border-accent bg-surface text-center">
           <span>
-            <span className="block font-display text-2xl font-extrabold">$WIF</span>
+            <span className="block font-display text-2xl font-extrabold">{TICKER}</span>
             <span className="block text-sm leading-tight text-muted">
               burned on
               <br />
