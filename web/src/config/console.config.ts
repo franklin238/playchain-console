@@ -58,7 +58,7 @@ export const consoleConfig = {
 
   /** Supabase project for play stats (see stats/README.md). The key is the PUBLISHABLE (anon) key,
    *  which is meant to be public; never put the secret or service_role key here. Empty turns stats off. */
-  statsUrl: (env.VITE_SUPABASE_URL || "").replace(/\/$/, ""),
+  statsUrl: (env.VITE_SUPABASE_URL || "").trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, ""), // tolerate a pasted ".../rest/v1/"
   statsKey: env.VITE_SUPABASE_KEY || "",
 
   /** Largest save a game may store through the bridge. */
