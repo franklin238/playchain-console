@@ -9,6 +9,7 @@ import { isAllowedPlayUrl, localize } from "../games/meta";
 import { useInputLayer } from "../input/hooks";
 import { playSfx } from "../audio/engine";
 import { enterFullscreen, isPhone, leaveGameFullscreen, setPhoneOrientation } from "../components/FullscreenControl";
+import { startPlay } from "../lib/stats";
 import { readJson, writeJson } from "../lib/storage";
 import { bestScore, useProgress } from "../stores/progress";
 import { useSettings } from "../stores/settings";
@@ -103,6 +104,10 @@ export default function PlayerScreen() {
   // One play session: its best score is one entry in the game's high scores.
   const session = useRef(`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
   const counted = useRef(false);
+  // Play stats (Supabase): started when the game says it's ready, stopped when the player leaves.
+  const stopStats = useRef<(() => void) | null>(null);
+  const bestThisPlay = useRef<number | null>(null);
+  useEffect(() => () => { stopStats.current?.(); stopStats.current = null; }, []);
   const [ready, setReady] = useState(false);
   const best = useProgress((s) => bestScore(s.runs[game?.meta?.slug ?? ""]));
 
@@ -167,10 +172,12 @@ export default function PlayerScreen() {
           if (!counted.current) {
             counted.current = true;
             useProgress.getState().recordPlay(slug);
+            stopStats.current = startPlay(slug, () => bestThisPlay.current);
           }
           break;
         case "playchain:score":
           setScore(msg.score);
+          bestThisPlay.current = Math.max(bestThisPlay.current ?? 0, msg.score);
           useProgress.getState().recordScore(slug, session.current, msg.score);
           break;
         case "playchain:exit":

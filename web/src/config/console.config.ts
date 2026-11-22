@@ -56,6 +56,11 @@ export const consoleConfig = {
   /** Activity feed log query chunk size, in blocks. */
   logChunk: testnet ? 5_000_000n : 10_000n, // testnet makes ~5 blocks a second and its RPC serves wide log ranges
 
+  /** Supabase project for play stats (see stats/README.md). The key is the PUBLISHABLE (anon) key,
+   *  which is meant to be public; never put the secret or service_role key here. Empty turns stats off. */
+  statsUrl: (env.VITE_SUPABASE_URL || "").replace(/\/$/, ""),
+  statsKey: env.VITE_SUPABASE_KEY || "",
+
   /** Largest save a game may store through the bridge. */
   saveMaxBytes: 60 * 1024,
 

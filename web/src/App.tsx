@@ -18,6 +18,7 @@ import { duckMusic, playSfx } from "./audio/engine";
 import { FullscreenControl } from "./components/FullscreenControl";
 import { applyTheme } from "./theme/themes";
 import { startAnalytics } from "./lib/analytics";
+import { recordVisit } from "./lib/stats";
 import { watchStyleChanges } from "./stores/progress";
 
 const GameScreen = lazy(() => import("./screens/GameScreen"));
@@ -102,6 +103,7 @@ function Shell() {
     void restoreWallet();
     watchStyleChanges();
     startAnalytics();
+    recordVisit();
     return startArcadePolling();
   }, []);
 
