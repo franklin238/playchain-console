@@ -16,3 +16,4 @@ contracts/broadcast/
 contracts/lcov.info
 crytic-export/
 web/dist-e2e/
+stats/out/

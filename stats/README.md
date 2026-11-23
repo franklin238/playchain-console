@@ -47,6 +47,22 @@ select * from stats.devices;  -- phones vs computers
 
 The **Table Editor** → `events` shows the raw rows, and every result can be downloaded as CSV.
 
+## Totals for charts (read-only summary)
+
+[`summary.sql`](summary.sql) adds one function, `public.playchain_stats(days)`, which the public key
+may call. It returns **totals only** (plays per game, visits per day, minutes played, sources,
+devices, busiest hours), never raw rows or visit ids. Run it once in the SQL Editor after `setup.sql`.
+
+Then anyone with this repo can fetch the latest totals without a password:
+
+```
+python stats/fetch_stats.py        # last 30 days
+python stats/fetch_stats.py 7      # last 7 days
+```
+
+It prints a summary and saves the JSON in `stats/out/`, ready for charts. Test rows from the
+setup check (`setup-check...`) are left out.
+
 ## Notes
 
 - A "visit" is one browser tab, so one person on two devices counts twice, and a reload in the
