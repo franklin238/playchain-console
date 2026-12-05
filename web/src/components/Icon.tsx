@@ -28,6 +28,7 @@ const PATHS = {
   clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
   admin: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v4M12 15h.01",
   send: "M4 12l16-8-6 16-2-7z",
+  mail: "M3 6h18v12H3zM3 7l9 6 9-6",
   chevronRight: "M9 5l7 7-7 7",
   chevronLeft: "M15 5l-7 7 7 7",
   logout: "M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10",

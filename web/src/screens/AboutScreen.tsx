@@ -203,6 +203,10 @@ export default function AboutScreen() {
               Arrow keys move around, Enter opens, Esc goes back, V votes for the selected game and M opens the menu. A gamepad and touch work too. In a game, the round
               PlayChain button in the corner opens the console menu.
             </Faq>
+            <Faq q="How do I contact PlayChain?">
+              Email <a className="font-bold text-accent-text" href={`mailto:${consoleConfig.links.supportEmail}`}>{consoleConfig.links.supportEmail}</a> or use the{" "}
+              <Link to="/contact" className="font-bold text-accent-text">Contact &amp; Support page</Link> to report a bug, a game problem, or ask about listing your game.
+            </Faq>
             <Faq q="Is this affiliated with Robinhood?">No. PlayChain is an independent project that runs on Robinhood Chain, a public network anyone can build on.</Faq>
           </div>
         </Section>

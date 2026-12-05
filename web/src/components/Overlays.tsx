@@ -27,6 +27,7 @@ export function GuideMenu() {
     { icon: "clock", label: "Activity", to: "/activity" },
     { icon: "trophy", label: "Achievements", to: "/achievements" },
     { icon: "eye", label: "About", to: "/about" },
+    { icon: "mail", label: "Contact & Support", to: "/contact" },
     { icon: "settings", label: "Settings", to: "/settings" },
   ];
 

@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { consoleConfig, DISCLAIMER } from "../config/console.config";
 import { addressUrl } from "../web3/client";
 
@@ -18,6 +19,12 @@ export function Footer() {
         </a>
         <a className="underline-offset-4 hover:text-accent-text hover:underline" href={consoleConfig.links.repo} target="_blank" rel="noreferrer">
           Source code
+        </a>
+        <Link className="underline-offset-4 hover:text-accent-text hover:underline" to="/contact">
+          Contact &amp; Support
+        </Link>
+        <a className="underline-offset-4 hover:text-accent-text hover:underline" href={`mailto:${consoleConfig.links.supportEmail}`}>
+          {consoleConfig.links.supportEmail}
         </a>
         <span>Built on Robinhood Chain</span>
       </p>

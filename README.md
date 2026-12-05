@@ -238,6 +238,8 @@ Full end-to-end rehearsal on a mainnet fork (real $WIF, local test wallets): see
 4. Open **Developers** on the site, paste the URL, check the tile preview, then Approve and List. The fee burns and your game is on the shelf.
 5. Optional: talk to the console with `postMessage` to `window.parent`: `playchain:ready`, `playchain:score`, `playchain:exit`, `playchain:save`, `playchain:load`. The console answers `playchain:loaded`, and sends `playchain:pause` / `playchain:resume`.
 
+Questions or problems listing a game? Use the **Contact & Support** page (`/contact`) or email **playchainconsole@gmail.com**.
+
 ## 8. Built with
 
 Robinhood Chain, $WIF, Paxos USDG, OpenZeppelin, Foundry, viem, wagmi, React, Vite and Tailwind. Everything else is original: the `PlayChainArcade` contract and its tests, the console, the sandboxed game player, and the four games **Neon Tide**, **Hollow Kingdom**, **Signal Lost** and **GLOAM: VESPER**, including all their music and sound.

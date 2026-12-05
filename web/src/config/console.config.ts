@@ -70,6 +70,8 @@ export const consoleConfig = {
     repo: env.VITE_REPO_URL || "https://github.com/franklin238/playchain-console",
     /** The console owner on X: developers ask here to have their website approved. */
     ownerX: "gamersteeve",
+    /** Where players and developers write to PlayChain (Contact & Support page). */
+    supportEmail: "playchainconsole@gmail.com",
   },
 } as const;
 

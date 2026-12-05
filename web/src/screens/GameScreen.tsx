@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { hasVoting, useArcade, useEntry } from "../arcade/store";
 import { Button } from "../components/controls";
 import { Footer } from "../components/Footer";
@@ -135,6 +135,11 @@ export default function GameScreen() {
           <h2 className="mb-2 font-display text-xl font-extrabold">About this game</h2>
           <p className="text-fg/85">{m.description}</p>
           <p className="mt-3 text-sm text-muted">Version {m.version}. Runs in a sandbox with no access to your wallet.</p>
+          <p className="mt-2 text-sm">
+            <Link to={`/contact?topic=game&game=${encodeURIComponent(m.slug)}`} className="font-bold text-accent-text hover:underline">
+              Report a problem with this game
+            </Link>
+          </p>
         </section>
         <div className="flex min-w-0 flex-col gap-8">
           {mode === "live" && game.id != null && tipsEnabled() && <TipPanel id={game.id} developerName={m.developer.name} />}
