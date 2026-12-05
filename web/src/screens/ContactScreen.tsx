@@ -201,8 +201,8 @@ export default function ContactScreen() {
               failing, send us the transaction link from your wallet.
             </Faq>
             <Faq q="How do I put my game on PlayChain?">
-              See the <Link to="/developers" className="font-bold text-accent-text">Developers page</Link>: host your web game, add a meta.json, ask for your website
-              to be approved, then list it.
+              Follow the <Link to="/developers/guide" className="font-bold text-accent-text">step-by-step developer guide</Link>: host your web game, add a
+              meta.json, ask for your website to be approved, then list it.
             </Faq>
             <Faq q="Will PlayChain ever ask for my seed phrase or private key?">
               <b>Never.</b> No one from PlayChain will ever ask for your seed phrase, private key or wallet password, by email, X or anywhere else. Anyone who asks is

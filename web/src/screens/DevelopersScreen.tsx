@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { refreshArcade, refreshBalance, useArcade, type GameEntry, hasVoting } from "../arcade/store";
 import { refreshActivity } from "../arcade/activity";
 import { Button, Section } from "../components/controls";
@@ -364,6 +365,16 @@ export default function DevelopersScreen() {
   return (
     <Screen title="List your game" subtitle={`Put your browser game on the PlayChain shelf and earn ${dev}% of every $WIF vote it gets.`}>
       <div className="grid max-w-5xl gap-2">
+        <Link
+          to="/developers/guide"
+          className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/40 bg-accent/10 px-5 py-4 hover:border-accent"
+        >
+          <span>
+            <span className="block font-display text-lg font-extrabold">New here? Read the step-by-step guide</span>
+            <span className="text-sm text-fg/80">Pictures, a worked example and copy-paste code: from your game's files to the shelf in under an hour.</span>
+          </span>
+          <span className="rounded-lg bg-accent px-4 py-2 font-bold uppercase tracking-wide text-on-accent">Open the guide</span>
+        </Link>
         <Section title="How it works">
           <ol className="grid gap-3 sm:grid-cols-3">
             {[
