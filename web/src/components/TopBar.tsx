@@ -62,7 +62,7 @@ function WalletButton() {
         className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-line-strong px-2.5 py-2 font-semibold min-[400px]:gap-2.5 min-[400px]:px-3 sm:px-4"
       >
         {balance != null && (
-          <span className="hidden tabular-nums text-accent-text xl:inline">{formatWifShort(balance, decimals)} WIF</span>
+          <span className="hidden tabular-nums text-accent-text 2xl:inline">{formatWifShort(balance, decimals)} WIF</span>
         )}
         <Icon name="wallet" className="size-[1.15em]" />
         <span className="hidden tabular-nums min-[400px]:inline">{shortAddress(address)}</span>
@@ -157,7 +157,7 @@ export function TopBar() {
           <Logo compact />
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-1 lg:flex xl:gap-3" aria-label="Main">
+        <nav className="ml-auto hidden min-w-0 items-center gap-1 lg:flex xl:gap-2 2xl:gap-4" aria-label="Main">
           {TABS.map((t) => (
             <NavLink
               key={t.to}
@@ -174,8 +174,7 @@ export function TopBar() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-2">
-          <EpochCountdown className="hidden text-sm 2xl:inline" />
+        <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-4 xl:ml-8">
           <AchievementsButton />
           <FullscreenButton />
           <WalletButton />
