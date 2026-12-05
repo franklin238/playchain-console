@@ -93,6 +93,7 @@ const TABS = [
   { to: "/developers", label: "Developers", end: false },
   { to: "/activity", label: "Activity", end: false },
   { to: "/about", label: "About", end: false },
+  { to: "/contact", label: "Contact", end: false, wide: true }, // only where it fits; footer and menu everywhere
   { to: "/settings", label: "Settings", end: false },
 ];
 
@@ -163,7 +164,7 @@ export function TopBar() {
               to={t.to}
               end={t.end}
               className={({ isActive }) =>
-                `whitespace-nowrap rounded-md px-3 py-2 font-bold uppercase tracking-wide transition-colors ${
+                `${"wide" in t && t.wide ? "hidden xl:block " : ""}whitespace-nowrap rounded-md px-3 py-2 font-bold uppercase tracking-wide transition-colors ${
                   isActive ? "text-accent-text" : "text-fg hover:text-accent-text"
                 }`
               }
