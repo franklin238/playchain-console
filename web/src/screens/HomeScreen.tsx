@@ -10,6 +10,7 @@ import { Button } from "../components/controls";
 import { Footer } from "../components/Footer";
 import { enterGameFullscreen } from "../components/FullscreenControl";
 import { GameTile } from "../components/GameTile";
+import { YourDay } from "../components/YourDay";
 import { Icon } from "../components/Icon";
 import { EpochCountdown } from "../components/TopBar";
 import { localize } from "../games/meta";
@@ -273,6 +274,7 @@ export default function HomeScreen() {
 
       {mode !== "loading" && hero && (
       <>
+      <YourDay games={shelf} canVote={hasVoting(mode)} />
       <section aria-label="Games" className="mb-8">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
