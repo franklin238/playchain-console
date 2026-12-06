@@ -89,7 +89,10 @@ export default function AboutScreen() {
           </div>
         </div>
 
-        <BurnCounter className="mb-6 max-w-sm" />
+        <div className="mb-6 flex flex-wrap items-end gap-4">
+          <BurnCounter className="max-w-sm" />
+          <Link to="/stats" className="font-bold text-accent-text hover:underline">See PlayChain in numbers →</Link>
+        </div>
 
         <Section title="How it works">
           <ol className="grid gap-3 md:grid-cols-2">

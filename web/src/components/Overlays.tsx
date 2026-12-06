@@ -26,6 +26,7 @@ export function GuideMenu() {
     { icon: "home", label: "Home", to: "/" },
     { icon: "upload", label: "Developers", to: "/developers" },
     { icon: "clock", label: "Activity", to: "/activity" },
+    { icon: "trophy", label: "PlayChain in numbers", to: "/stats" },
     { icon: "trophy", label: "Achievements", to: "/achievements" },
     { icon: "eye", label: "About", to: "/about" },
     { icon: "mail", label: "Contact & Support", to: "/contact" },

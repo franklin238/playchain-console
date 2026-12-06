@@ -4,6 +4,7 @@ import { refreshArcade, refreshBalance, useArcade, type GameEntry, hasVoting } f
 import { refreshActivity } from "../arcade/activity";
 import { Button, Section } from "../components/controls";
 import { Footer } from "../components/Footer";
+import { GameStats } from "../components/GameStats";
 import { GameTile } from "../components/GameTile";
 import { Screen } from "../components/Screen";
 import { consoleConfig } from "../config/console.config";
@@ -284,6 +285,7 @@ function MyGames() {
   const { address } = useWallet();
   const toast = useUi((s) => s.toast);
   const [editing, setEditing] = useState<string | null>(null);
+  const [stats, setStats] = useState<string | null>(null);
   const [uri, setUri] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -321,14 +323,19 @@ function MyGames() {
                 {formatWif(g.totalVotes, decimals)} WIF voted all time · you received 40% of votes from other wallets
               </div>
             </div>
-            <Button
-              onClick={() => {
-                setEditing(editing === g.key ? null : g.key);
-                setUri(g.uri);
-              }}
-            >
-              {editing === g.key ? "Cancel" : "Edit URI"}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button variant={stats === g.key ? "primary" : "secondary"} onClick={() => setStats(stats === g.key ? null : g.key)}>
+                {stats === g.key ? "Hide stats" : "Stats"}
+              </Button>
+              <Button
+                onClick={() => {
+                  setEditing(editing === g.key ? null : g.key);
+                  setUri(g.uri);
+                }}
+              >
+                {editing === g.key ? "Cancel" : "Edit URI"}
+              </Button>
+            </div>
           </div>
           {editing === g.key && (
             <div className="mt-3 flex flex-col gap-2">
@@ -351,6 +358,7 @@ function MyGames() {
               {error && <p className="text-sm text-danger">{error}</p>}
             </div>
           )}
+          {stats === g.key && <GameStats game={g} />}
           {g.metaErrors.length > 0 && <p className="mt-2 text-sm text-danger">Metadata problem: {g.metaErrors.join(" ")}</p>}
         </div>
       ))}

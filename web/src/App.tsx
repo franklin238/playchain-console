@@ -28,6 +28,7 @@ const ActivityScreen = lazy(() => import("./screens/ActivityScreen"));
 const AboutScreen = lazy(() => import("./screens/AboutScreen"));
 const ContactScreen = lazy(() => import("./screens/ContactScreen"));
 const DeveloperGuideScreen = lazy(() => import("./screens/DeveloperGuideScreen"));
+const StatsScreen = lazy(() => import("./screens/StatsScreen"));
 const SettingsScreen = lazy(() => import("./screens/SettingsScreen"));
 const ControllerTestScreen = lazy(() => import("./screens/ControllerTestScreen"));
 const AchievementsScreen = lazy(() => import("./screens/AchievementsScreen"));
@@ -150,6 +151,7 @@ function Shell() {
           <Route path="/activity" element={<ActivityScreen />} />
           <Route path="/about" element={<AboutScreen />} />
           <Route path="/contact" element={<ContactScreen />} />
+          <Route path="/stats" element={<StatsScreen />} />
           <Route path="/settings" element={<SettingsScreen />} />
           <Route path="/achievements" element={<AchievementsScreen />} />
           <Route path="/settings/controller" element={<ControllerTestScreen />} />
