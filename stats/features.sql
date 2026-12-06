@@ -64,12 +64,11 @@ $$;
 -- Where a website's request stands: 'approved', 'rejected', 'pending' or 'none'.
 create or replace function public.site_status(site text)
 returns text language sql stable security definer set search_path = '' as $$
-  select coalesce(
-    (select case when bool_or(status = 'approved') then 'approved'
-                 when bool_or(status = 'pending') then 'pending'
-                 else 'rejected' end
-     from public.site_requests where origin = lower(site)),
-    'none');
+  select case when count(*) = 0 then 'none'
+              when bool_or(status = 'approved') then 'approved'
+              when bool_or(status = 'pending') then 'pending'
+              else 'rejected' end
+  from public.site_requests where origin = lower(site);
 $$;
 
 -------------------------------------------------------------------------------------------
