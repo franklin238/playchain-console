@@ -1,6 +1,7 @@
 // meta.json: how a game describes itself (spec section 11). Everything here
 // comes from outside the console, so every field is checked and capped.
 
+import { useApprovedSites } from "./approved";
 import { consoleConfig, GENRES, type Genre } from "../config/console.config";
 
 export interface GameMeta {
@@ -102,7 +103,7 @@ function here(): string {
 
 /** Origins the player may load a game from (an allowlist, so a listing cannot send players to an arbitrary site). */
 export function playOrigins(): string[] {
-  return [...new Set([here(), consoleConfig.siteOrigin, ...consoleConfig.extraPlayOrigins])];
+  return [...new Set([here(), consoleConfig.siteOrigin, ...consoleConfig.extraPlayOrigins, ...useApprovedSites.getState().sites])];
 }
 
 export function isAllowedPlayUrl(url: string): boolean {

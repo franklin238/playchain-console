@@ -207,22 +207,6 @@ function CoverMock() {
   );
 }
 
-function XPostMock() {
-  return (
-    <div className="max-w-xl rounded-2xl border border-line bg-[#000] p-4 text-[0.95rem] text-white">
-      <div className="mb-2 flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-full bg-teal/30 font-bold">A</span>
-        <div className="leading-tight"><div className="font-bold">Ada</div><div className="text-sm text-white/55">@adamakesgames</div></div>
-      </div>
-      <p>
-        <span className="text-[#1d9bf0]">@{consoleConfig.links.ownerX}</span> Please approve my website for PlayChain so I can list my game:{" "}
-        <span className="text-[#1d9bf0]">{SITE}</span>
-      </p>
-      <div className="mt-3 text-right"><span className="rounded-full bg-white px-4 py-1.5 text-sm font-bold text-black">Post</span></div>
-    </div>
-  );
-}
-
 function WalletMock({ fee }: { fee: string }) {
   const card = (title: string, line: string, note: string) => (
     <div className="rounded-xl border border-line bg-bg-2 p-4">
@@ -391,16 +375,23 @@ export default function DeveloperGuideScreen() {
           <Figure src="/guide/list-error.webp" alt="The meta.json URL box showing an error" caption="A common mistake: pasting the game's page instead of meta.json. PlayChain says what's wrong." />
         </Step>
 
-        <Step n={5} id="approval" title="Get your website approved" time="Usually within a day">
+        <Step n={5} id="approval" title="Get your website approved" time="A one-minute check, then usually within a day">
           <p>
-            To keep players safe, PlayChain only plays games from websites it knows. On the Developers page, under <b>Get your website approved</b>, type your website
-            and press <b>Ask on X</b>. It opens a ready-written post to @{consoleConfig.links.ownerX}. Post it, and you'll get a reply once your site is added.
+            To keep players safe, PlayChain only plays games from websites it has approved. On the Developers page, under <b>Get your website approved</b>,
+            paste your meta.json link and press <b>Check my game</b>. PlayChain tests everything it needs, the same way players will load your game:
           </p>
-          <Figure src="/guide/approval.webp" alt="The website approval box with a site typed in and the Ask on X button" caption="Type your website and press Ask on X." />
-          <XPostMock />
-          <Note title="No X account?">
-            Email <a className="font-bold text-accent-text" href={`mailto:${consoleConfig.links.supportEmail}?subject=${encodeURIComponent("[Developer] Website approval")}`}>{consoleConfig.links.supportEmail}</a> with your
-            website and game instead, or use the <Link to="/contact?topic=developer" className="font-bold text-accent-text">Contact page</Link>.
+          <ul className="grid list-disc gap-1 pl-5 text-fg/85">
+            <li>it can read your meta.json (this is where a missing CORS file shows up),</li>
+            <li>meta.json is filled in correctly,</li>
+            <li>your cover picture loads,</li>
+            <li>your game page answers.</li>
+          </ul>
+          <p>When all four are green, press <b>Request approval</b>. Add your X handle or email if you'd like a message when it's done. The page shows when you're approved, and you can list straight away.</p>
+          <Figure src="/guide/approval.webp" alt="The approval check with four green checks" caption="All four checks green: this game's website is ready (here with Signal Lost, whose site is already approved)." />
+          <Example>Ada pastes <code>{SITE}/meta.json</code>, gets four green checks, adds @adamakesgames and presses Request approval. The next morning the page says her site is approved.</Example>
+          <Note title="Prefer X or email?">
+            You can still <a className="font-bold text-accent-text" href={`https://x.com/intent/post?text=${encodeURIComponent(`@${consoleConfig.links.ownerX} Please approve my website for PlayChain: ${SITE}`)}`} target="_blank" rel="noreferrer">post to @{consoleConfig.links.ownerX}</a>,
+            or email <a className="font-bold text-accent-text" href={`mailto:${consoleConfig.links.supportEmail}?subject=${encodeURIComponent("[Developer] Website approval")}`}>{consoleConfig.links.supportEmail}</a>.
           </Note>
         </Step>
 

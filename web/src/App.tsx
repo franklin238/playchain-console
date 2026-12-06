@@ -17,6 +17,7 @@ import { restoreWallet } from "./web3/wallet";
 import { duckMusic, playSfx } from "./audio/engine";
 import { FullscreenControl } from "./components/FullscreenControl";
 import { applyTheme } from "./theme/themes";
+import { loadApprovedSites } from "./games/approved";
 import { startAnalytics } from "./lib/analytics";
 import { recordVisit } from "./lib/stats";
 import { watchStyleChanges } from "./stores/progress";
@@ -104,6 +105,7 @@ function Shell() {
   useEffect(() => {
     void useWallpaper.getState().load();
     void restoreWallet();
+    void loadApprovedSites();
     watchStyleChanges();
     startAnalytics();
     recordVisit();

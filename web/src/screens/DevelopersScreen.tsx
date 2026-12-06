@@ -4,10 +4,13 @@ import { refreshArcade, refreshBalance, useArcade, type GameEntry, hasVoting } f
 import { refreshActivity } from "../arcade/activity";
 import { Button, Section } from "../components/controls";
 import { Footer } from "../components/Footer";
+import { ApprovalCheck } from "../components/ApprovalCheck";
 import { GameStats } from "../components/GameStats";
+import { supaEnabled } from "../lib/supa";
 import { GameTile } from "../components/GameTile";
 import { Screen } from "../components/Screen";
 import { consoleConfig } from "../config/console.config";
+import { useApprovedSites } from "../games/approved";
 import { fetchMeta, isAllowedPlayUrl, localize, playOrigins, type MetaCheck } from "../games/meta";
 import { useSheets } from "../stores/sheets";
 import { useUi } from "../stores/ui";
@@ -368,6 +371,7 @@ function MyGames() {
 
 export default function DevelopersScreen() {
   const { params, decimals } = useArcade();
+  useApprovedSites((s) => s.sites); // re-check approvals when the list arrives
   const fee = params ? `${formatWif(params.listingFee, decimals)} WIF` : "100 WIF";
   const dev = params ? params.devBps / 100 : 40;
   return (
@@ -399,7 +403,7 @@ export default function DevelopersScreen() {
           </ol>
         </Section>
         <Section title="Get your website approved">
-          <ApprovalRequest />
+          {supaEnabled() ? <ApprovalCheck /> : <ApprovalRequest />}
         </Section>
         <Section title="List a game">
           <ListForm />

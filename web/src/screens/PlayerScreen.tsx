@@ -5,6 +5,7 @@ import { Icon } from "../components/Icon";
 import { LogoMark } from "../components/Logo";
 import { shortAddress } from "../components/TopBar";
 import { GAME_ALLOW, GAME_SANDBOX, loadGameSave, parseGameMessage, storeGameSave } from "../games/gameBridge";
+import { useApprovedSites } from "../games/approved";
 import { isAllowedPlayUrl, localize } from "../games/meta";
 import { useInputLayer } from "../input/hooks";
 import { playSfx } from "../audio/engine";
@@ -143,6 +144,8 @@ export default function PlayerScreen() {
   const canFullscreen = typeof document !== "undefined" && !!document.fullscreenEnabled;
 
   const playUrl = game?.meta ? localize(game.meta.playUrl) : null;
+  const approvedLoaded = useApprovedSites((s) => s.loaded);
+  useApprovedSites((s) => s.sites); // re-check when the approved list arrives
   const allowed = !!playUrl && isAllowedPlayUrl(playUrl);
   const slug = game?.meta?.slug ?? "";
   const paused = menuOpen || sheetOpen || leaveTo != null;
@@ -322,6 +325,9 @@ export default function PlayerScreen() {
   if (!game) {
     if (mode === "loading") return <div className="fixed inset-0 grid place-items-center bg-black text-muted">Loading…</div>;
     return <Navigate to="/" replace />;
+  }
+  if (game.meta && playUrl && !allowed && !approvedLoaded) {
+    return <div className="fixed inset-0 grid place-items-center bg-black text-muted">Loading…</div>;
   }
   if (!game.meta || !allowed || !playUrl) {
     return (
