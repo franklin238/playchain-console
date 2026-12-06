@@ -5,6 +5,7 @@ import { WallpaperPicker } from "../components/WallpaperPicker";
 import { MUSIC_TRACKS } from "../audio/engine";
 import { enterFullscreen, exitFullscreen } from "../components/FullscreenControl";
 import { useSettings } from "../stores/settings";
+import { installApp, isIOS, useInstall } from "../lib/pwa";
 import { THEMES } from "../theme/themes";
 
 export default function SettingsScreen() {
@@ -99,6 +100,8 @@ export default function SettingsScreen() {
           />
         </Section>
 
+        <InstallSection />
+
         <Section title="Controller">
           <Button icon="gamepad" className="justify-start self-start" onClick={() => navigate("/settings/controller")}>
             Controller test
@@ -106,5 +109,26 @@ export default function SettingsScreen() {
         </Section>
       </div>
     </Screen>
+  );
+}
+
+/** Install PlayChain on this device, like an app. */
+function InstallSection() {
+  const { prompt, installed } = useInstall();
+  return (
+    <Section title="App">
+      {installed ? (
+        <p className="text-muted">PlayChain is installed on this device. Open it from your home screen or app list.</p>
+      ) : prompt ? (
+        <div className="flex flex-col gap-2">
+          <p className="text-muted">Install PlayChain to open it full screen from your home screen, like a console app.</p>
+          <Button icon="plus" variant="primary" className="self-start" onClick={() => void installApp()}>Install PlayChain</Button>
+        </div>
+      ) : isIOS() ? (
+        <p className="text-muted">On iPhone or iPad: tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>.</p>
+      ) : (
+        <p className="text-muted">Your browser can install PlayChain from its menu: look for <b>Install app</b> or <b>Add to Home screen</b>.</p>
+      )}
+    </Section>
   );
 }

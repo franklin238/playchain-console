@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { useAutoFocus, useRestoreFocus } from "../input/hooks";
+import { installApp, useInstall } from "../lib/pwa";
 import { useSettings } from "../stores/settings";
 import { useUi } from "../stores/ui";
 import { Icon, type IconName } from "./Icon";
@@ -52,6 +53,7 @@ export function GuideMenu() {
             {item.label}
           </button>
         ))}
+        <InstallItem />
         <div className="my-3 h-px bg-line" />
         <button
           type="button"
@@ -176,5 +178,21 @@ export function HintBar() {
         <Key>Arrows</Key> Move <Key>Enter</Key> Open <Key>V</Key> Vote <Key>Esc</Key> Back
       </span>
     </div>
+  );
+}
+
+/** "Install app" in the menu, only when the browser offers it. */
+function InstallItem() {
+  const prompt = useInstall((st) => st.prompt);
+  if (!prompt) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => void installApp()}
+      className="flex items-center gap-3.5 rounded-lg px-3 py-3 text-left font-bold uppercase tracking-wide text-accent-text hover:bg-surface-2"
+    >
+      <Icon name="plus" />
+      Install app
+    </button>
   );
 }
