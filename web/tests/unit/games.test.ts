@@ -13,12 +13,16 @@ describe.each(LOCAL_SLUGS)("game %s", (slug) => {
     expect(r.errors).toEqual([]);
     expect(r.meta?.slug).toBe(slug);
     expect(r.meta?.playUrl).toMatch(new RegExp(`/games/${slug}/index\\.html$`));
-    expect(r.meta?.cover).toMatch(new RegExp(`/games/${slug}/cover\\.png$`));
+    expect(r.meta?.cover).toMatch(new RegExp(`/games/${slug}/cover\\.webp$`));
   });
 
-  it.skipIf(!hasMeta)("ships index.html and a 1280x720 cover.png", () => {
+  it.skipIf(!hasMeta)("ships index.html, a 1280x720 cover.png and a light cover.webp", () => {
     expect(existsSync(new URL("index.html", dir))).toBe(true);
     const png = readFileSync(new URL("cover.png", dir));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1280, 720]);
+    const webp = readFileSync(new URL("cover.webp", dir));
+    expect(webp.subarray(0, 4).toString()).toBe("RIFF");
+    expect(webp.subarray(8, 12).toString()).toBe("WEBP");
+    expect(webp.length).toBeLessThan(200 * 1024); // keeps the shelf fast on phones
   });
 });

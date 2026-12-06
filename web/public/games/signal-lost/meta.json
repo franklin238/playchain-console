@@ -8,7 +8,7 @@
     "name": "Steeve",
     "x": "gamersteeve"
   },
-  "cover": "https://playchain-console.vercel.app/games/signal-lost/cover.png",
+  "cover": "https://playchain-console.vercel.app/games/signal-lost/cover.webp",
   "playUrl": "https://playchain-console.vercel.app/games/signal-lost/index.html",
   "controls": "Tap or click to rotate, drag tiles to place. Keys: arrows, Space, Ctrl+Z/Y, R, H. Gamepad supported.",
   "version": "1.0.0",

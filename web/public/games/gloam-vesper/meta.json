@@ -8,7 +8,7 @@
     "name": "Steeve",
     "x": "gamersteeve"
   },
-  "cover": "https://playchain-console.vercel.app/games/gloam-vesper/cover.png",
+  "cover": "https://playchain-console.vercel.app/games/gloam-vesper/cover.webp",
   "playUrl": "https://playchain-console.vercel.app/games/gloam-vesper/index.html",
   "controls": "Arrows to move, Up or Space to jump, Down to hide in shadow, E to interact, Tab: Seal Book, H: hint, Esc: pause. Gamepad and touch work.",
   "version": "1.0.0"
