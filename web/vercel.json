@@ -3,7 +3,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!games/|covers/|avatars/|assets/|favicon|_vercel/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/game/:key", "destination": "/api/game?key=:key" },
+    { "source": "/((?!games/|covers/|avatars/|assets/|favicon|_vercel/|api/).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/((?!games/).*)",
