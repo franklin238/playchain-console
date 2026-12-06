@@ -38,7 +38,9 @@ export function GameReviews({ slug, name }: { slug: string; name: string }) {
       setBody("");
       load();
     } catch (e) {
-      setMsg({ text: e instanceof Error && e.message.length < 80 ? e.message : "That didn't go through. Please try again.", bad: true });
+      // Our own checks (links, length) explain themselves; anything from the server gets plain words.
+      const own = e instanceof Error && !/HTTP|fetch|configured/i.test(e.message) && e.message.length < 80;
+      setMsg({ text: own ? (e as Error).message : "Your rating couldn't be saved right now. Please try again later.", bad: true });
     } finally {
       setSending(false);
     }
