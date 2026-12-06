@@ -63,6 +63,20 @@ python stats/fetch_stats.py 7      # last 7 days
 It prints a summary and saves the JSON in `stats/out/`, ready for charts. Test rows from the
 setup check (`setup-check...`) are left out.
 
+## Features: contact, website approval, reviews, developer stats
+
+Run [`features.sql`](features.sql) once in the SQL Editor (paste all, Run). It creates:
+
+| Table / function | What it's for | What you do |
+|---|---|---|
+| `messages` | the Contact page form | read new messages in Table Editor → messages |
+| `site_requests` | developers asking for their website to be approved | set `status` to `approved` (or `rejected`); approved sites work within a minute, no redeploy |
+| `reviews` | thumbs up/down and short reviews on game pages | set `hidden` to `true` to remove one |
+| `playchain_game_stats(game, days)` | each developer's dashboard | nothing |
+
+The site can only add rows to these tables and read back totals, approved websites and
+visible reviews. Nothing personal.
+
 ## Notes
 
 - A "visit" is one browser tab, so one person on two devices counts twice, and a reload in the

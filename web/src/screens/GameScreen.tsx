@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { hasVoting, useArcade, useEntry } from "../arcade/store";
 import { Button } from "../components/controls";
 import { Footer } from "../components/Footer";
+import { GameReviews } from "../components/GameReviews";
 import { enterGameFullscreen } from "../components/FullscreenControl";
 import { Screen } from "../components/Screen";
 import { TipPanel } from "../components/TipPanel";
@@ -140,6 +141,7 @@ export default function GameScreen() {
               Report a problem with this game
             </Link>
           </p>
+          <GameReviews slug={m.slug} name={m.name} />
         </section>
         <div className="flex min-w-0 flex-col gap-8">
           {mode === "live" && game.id != null && tipsEnabled() && <TipPanel id={game.id} developerName={m.developer.name} />}
