@@ -41,6 +41,8 @@ contract TestnetForkTest is Test {
         PlayChainArcade.Game memory g = ARCADE.getGame(vesper);
         uint256 e = ARCADE.currentEpoch();
         uint256 needed = ARCADE.leaderVotes(e) - ARCADE.votesInEpoch(e, vesper) + 1 ether;
+        // On a quiet day nobody has voted yet: the vote still has to meet the minimum.
+        if (needed < ARCADE.minVote()) needed = ARCADE.minVote();
 
         uint256 burnBefore = TWIF.balanceOf(BURN);
         uint256 devBefore = TWIF.balanceOf(g.developer);
