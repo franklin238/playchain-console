@@ -457,3 +457,5 @@
 
 /* Low frame rate detected: the background keeps its look but stops moving. */
 html[data-wp-lite] .wp-fixed .wp, html[data-wp-lite] .wp-fixed .wp * { animation-play-state: paused !important; }
+/* A slider is being dragged: hold the background still so the drag stays smooth. */
+html[data-wp-hold] .wp-fixed .wp, html[data-wp-hold] .wp-fixed .wp * { animation-play-state: paused !important; }

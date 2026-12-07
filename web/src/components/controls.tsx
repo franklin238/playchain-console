@@ -108,10 +108,29 @@ export function Slider({
     return () => el.removeEventListener("navadjust", onAdjust);
   });
 
+  // Dragging: at most one change per screen frame, and none when the value didn't move a step.
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const pending = useRef<number | null>(null);
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
   const fromPointer = (clientX: number) => {
     const rect = track.current?.getBoundingClientRect();
     if (!rect) return;
-    onChange(clamp(min + ((clientX - rect.left) / rect.width) * (max - min)));
+    pending.current = clamp(min + ((clientX - rect.left) / rect.width) * (max - min));
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const v = pending.current;
+      pending.current = null;
+      if (v != null && v !== valueRef.current) onChangeRef.current(v);
+    });
+  };
+  // The moving background pauses while a slider is held, so the drag stays smooth.
+  const hold = (on: boolean) => {
+    const root = document.documentElement;
+    if (on) root.dataset.wpHold = "1";
+    else delete root.dataset.wpHold;
   };
 
   const pct = ((value - min) / (max - min)) * 100;
@@ -130,11 +149,15 @@ export function Slider({
       className={`${ROW} flex items-center gap-5 hover:border-line-strong`}
       onPointerDown={(e) => {
         (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        hold(true);
         fromPointer(e.clientX);
       }}
       onPointerMove={(e) => {
         if (e.buttons === 1) fromPointer(e.clientX);
       }}
+      onPointerUp={() => hold(false)}
+      onPointerCancel={() => hold(false)}
+      onLostPointerCapture={() => hold(false)}
     >
       <span className="w-32 shrink-0 font-semibold sm:w-40">{label}</span>
       <div ref={track} className="relative h-1.5 flex-1 rounded-full bg-white/15">
