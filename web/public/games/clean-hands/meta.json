@@ -1,0 +1,15 @@
+{
+  "name": "CLEAN HANDS",
+  "slug": "clean-hands",
+  "tagline": "Write only what you saw.",
+  "description": "Abel Nwankwo is a clerk whose only job is to write the truth onto Ashport's public ledger. In a city that pays liars, his honesty is slowly costing his family everything. A 2D pixel-noir story in five acts: 12 hard choices, 10 endings, nothing labelled good or bad, and nothing you sign can be unsigned. About 3 to 4 hours, with voiced endings.",
+  "genre": "Story",
+  "developer": {
+    "name": "Steeve",
+    "x": "gamersteeve"
+  },
+  "cover": "https://playchain-console.vercel.app/games/clean-hands/cover.webp",
+  "playUrl": "https://clean-hands-rose.vercel.app/",
+  "controls": "Arrows or A/D to walk, E or Space to talk and inspect, Enter to choose, Esc to pause. On a phone, tap and hold it sideways.",
+  "version": "1.0.0"
+}

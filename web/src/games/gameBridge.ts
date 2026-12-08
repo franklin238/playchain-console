@@ -57,8 +57,28 @@ export function storeGameSave(slug: string, data: unknown): boolean {
   return writeJson(saveKey(slug), data);
 }
 
-/** Sandbox for game frames. Never add allow-same-origin: with allow-scripts it lets a game escape. */
+/**
+ * Sandbox for games served from PlayChain's own site (/games/...). Never add allow-same-origin here:
+ * a same-origin game with allow-scripts could reach into PlayChain and remove its own sandbox.
+ */
 export const GAME_SANDBOX = "allow-scripts allow-pointer-lock";
+/**
+ * Sandbox for games on their own website (an allowlisted origin that isn't PlayChain's). There,
+ * allow-same-origin only gives the game back its OWN origin, so it can keep saves in its own
+ * storage; the browser still keeps it out of PlayChain's pages, storage and wallet, because the
+ * origins differ. allow-downloads lets it save a picture (share cards).
+ */
+export const EXTERNAL_GAME_SANDBOX = "allow-scripts allow-pointer-lock allow-same-origin allow-downloads";
+
+/** The sandbox for a play URL: the external one only when its origin is not one of PlayChain's own. */
+export function gameSandbox(playUrl: string, ownOrigins: readonly string[]): string {
+  try {
+    const origin = new URL(playUrl).origin;
+    return origin !== "null" && !ownOrigins.includes(origin) ? EXTERNAL_GAME_SANDBOX : GAME_SANDBOX;
+  } catch {
+    return GAME_SANDBOX;
+  }
+}
 /**
  * What a game frame may use. No fullscreen: PlayChain makes the whole player fullscreen itself,
  * and a game taking fullscreen on its own would cover the PlayChain button (no way back out).

@@ -22,4 +22,13 @@ describe("sandbox", () => {
     expect(GAME_SANDBOX).toContain("allow-scripts");
     expect(GAME_SANDBOX).not.toContain("allow-same-origin");
   });
+  it("gives allow-same-origin only to games on another site", async () => {
+    const { gameSandbox, GAME_SANDBOX, EXTERNAL_GAME_SANDBOX } = await import("../../src/games/gameBridge");
+    const own = ["https://playchain-console.vercel.app", "http://localhost:5175"];
+    expect(gameSandbox("https://playchain-console.vercel.app/games/neon-tide/index.html", own)).toBe(GAME_SANDBOX);
+    expect(gameSandbox("http://localhost:5175/games/neon-tide/index.html", own)).toBe(GAME_SANDBOX);
+    expect(gameSandbox("https://clean-hands.vercel.app/", own)).toBe(EXTERNAL_GAME_SANDBOX);
+    expect(gameSandbox("not a url", own)).toBe(GAME_SANDBOX);
+    expect(gameSandbox("data:text/html,hi", own)).toBe(GAME_SANDBOX);
+  });
 });

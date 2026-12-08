@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { Navigate, useNavigate, useParams } from "react-router";
 import { useArcade, useEntry } from "../arcade/store";
 import { Icon } from "../components/Icon";
+import { consoleConfig } from "../config/console.config";
 import { LogoMark } from "../components/Logo";
 import { shortAddress } from "../components/TopBar";
-import { GAME_ALLOW, GAME_SANDBOX, loadGameSave, parseGameMessage, storeGameSave } from "../games/gameBridge";
+import { EXTERNAL_GAME_SANDBOX, GAME_ALLOW, gameSandbox, loadGameSave, parseGameMessage, storeGameSave } from "../games/gameBridge";
 import { useApprovedSites } from "../games/approved";
 import { isAllowedPlayUrl, localize } from "../games/meta";
 import { useInputLayer } from "../input/hooks";
@@ -359,6 +360,9 @@ export default function PlayerScreen() {
     setMenuOpen(false);
     setLeaveTo(to);
   };
+  // A game on its own website keeps its own saves (it has its own storage), so leaving loses nothing.
+  const sandbox = gameSandbox(playUrl, [window.location.origin, consoleConfig.siteOrigin]);
+  const keepsOwnSave = sandbox === EXTERNAL_GAME_SANDBOX;
 
   return (
     <div
@@ -370,7 +374,7 @@ export default function PlayerScreen() {
         ref={frame}
         src={playUrl}
         title={m.name}
-        sandbox={GAME_SANDBOX}
+        sandbox={sandbox}
         allow={GAME_ALLOW}
         referrerPolicy="no-referrer"
         className="absolute inset-0 size-full border-0"
@@ -514,7 +518,9 @@ export default function PlayerScreen() {
             <h2 id="leave-title" className="mb-1 font-display text-xl font-extrabold">
               Leave game?
             </h2>
-            <p className="mb-5 text-muted">Progress in this run will be lost.</p>
+            <p className="mb-5 text-muted">
+              {keepsOwnSave ? "The game keeps your place, so you can carry on next time." : "Progress in this run will be lost."}
+            </p>
             <div className="flex flex-wrap justify-end gap-3">
               <button
                 type="button"

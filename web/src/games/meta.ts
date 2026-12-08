@@ -101,9 +101,17 @@ function here(): string {
   return typeof window === "undefined" ? consoleConfig.siteOrigin : window.location.origin;
 }
 
+/**
+ * PlayChain's own games that live on their own website (too big to ship inside this site), so
+ * they play in every mode: live, preview and demo. CLEAN HANDS: D:\CleanHands\web, Vercel project "clean-hands".
+ */
+export const BUILT_IN_PLAY_ORIGINS = ["https://clean-hands-rose.vercel.app"] as const;
+
 /** Origins the player may load a game from (an allowlist, so a listing cannot send players to an arbitrary site). */
 export function playOrigins(): string[] {
-  return [...new Set([here(), consoleConfig.siteOrigin, ...consoleConfig.extraPlayOrigins, ...useApprovedSites.getState().sites])];
+  return [
+    ...new Set([here(), consoleConfig.siteOrigin, ...BUILT_IN_PLAY_ORIGINS, ...consoleConfig.extraPlayOrigins, ...useApprovedSites.getState().sites]),
+  ];
 }
 
 export function isAllowedPlayUrl(url: string): boolean {
@@ -164,7 +172,7 @@ export function fetchMeta(uri: string): Promise<MetaCheck> {
 }
 
 /** Games that ship with this site. Shown in preview mode before anything is listed onchain. */
-export const LOCAL_SLUGS = ["neon-tide", "hollow-kingdom", "signal-lost", "gloam-vesper"] as const;
+export const LOCAL_SLUGS = ["neon-tide", "hollow-kingdom", "signal-lost", "gloam-vesper", "clean-hands"] as const;
 
 export function localMetaUrl(slug: string): string {
   return `${consoleConfig.siteOrigin}/games/${slug}/meta.json`;
